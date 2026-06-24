@@ -194,6 +194,7 @@ exports.updateOrderStatus = async (req, res) => {
         port: smtpPort ? parseInt(smtpPort) : 587,
         secure: smtpSecure === 'true',
         family: 4, // Force IPv4 to prevent ENETUNREACH errors on cloud hosts like Render
+        localAddress: '0.0.0.0', // Force IPv4 by binding locally
         auth: {
           user: smtpUser || undefined,
           pass: smtpPass || undefined

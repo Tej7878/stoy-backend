@@ -400,6 +400,7 @@ const createTransporter = () => {
       port: smtpPort ? parseInt(smtpPort) : 587,
       secure: smtpSecure === 'true',
       family: 4, // Force IPv4
+      localAddress: '0.0.0.0', // Force IPv4 by binding locally
       auth: {
         user: smtpUser || undefined,
         pass: smtpPass || undefined
@@ -419,6 +420,7 @@ const createTransporter = () => {
     port: 465,
     secure: true,
     family: 4, // Force IPv4
+    localAddress: '0.0.0.0', // Force IPv4 by binding locally
     auth: {
       user: smtpUser,
       pass: smtpPass
